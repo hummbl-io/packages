@@ -11,7 +11,7 @@
 | --- | --- |
 | Receipt ID | `packages-distribution-spine-v0.1` |
 | Schema version | `v0.1` |
-| Package | `hummbl-dev/packages` (meta) |
+| Package | `hummbl-io/packages` (meta) |
 | Status | Non-canon proposal |
 
 ## Artifacts Introduced

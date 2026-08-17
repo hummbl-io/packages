@@ -13,7 +13,7 @@ and how downstream install surfaces relate to it.
 
 ## Canonical Source of Truth
 
-The `hummbl-dev/packages` repository is the canonical source of truth for:
+The `hummbl-io/packages` repository is the canonical source of truth for:
 
 - **Package identity** — the registry of packages owned and published by HUMMBL
   (see `index/package-identity-registry.json`).
@@ -38,10 +38,10 @@ repository:
 
 | Surface | Repository | Relationship |
 | --- | --- | --- |
-| Homebrew tap | `hummbl-dev/homebrew-tap` | Generated from canonical metadata |
-| Scoop bucket | `hummbl-dev/scoop-bucket` | Generated from canonical metadata |
-| Winget manifests | `hummbl-dev/winget-manifests` | Generated from canonical metadata |
-| Nix | `hummbl-dev/nix` | Generated from canonical metadata |
+| Homebrew tap | `hummbl-io/homebrew-tap` | Generated from canonical metadata |
+| Scoop bucket | `hummbl-io/scoop-bucket` | Generated from canonical metadata |
+| Winget manifests | `hummbl-io/winget-manifests` | Generated from canonical metadata |
+| Nix | `hummbl-io/nix` | Generated from canonical metadata |
 
 Each downstream surface:
 
