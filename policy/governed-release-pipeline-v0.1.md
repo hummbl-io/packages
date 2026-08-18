@@ -15,7 +15,7 @@ This policy is a companion to the
 
 ## Principle: One Release, Many Install Surfaces
 
-A release is authored **once**, in `hummbl-dev/packages`, as a canonical
+A release is authored **once**, in `hummbl-io/packages`, as a canonical
 release artifact receipt (see `schemas/release-artifact-receipt-v0.1.json`).
 That single release is the trigger for generating every downstream install
 surface:
@@ -46,7 +46,7 @@ hand-curated.
 
 Every release produces a chain of receipts:
 
-1. **Canonical receipt** — filed in `hummbl-dev/packages` at release time,
+1. **Canonical receipt** — filed in `hummbl-io/packages` at release time,
    conforming to `schemas/release-artifact-receipt-v0.1.json`.
 2. **Generated surface entries** — each downstream surface update is recorded
    as an entry in the canonical receipt's `generatedSurfaces` array, including
@@ -60,7 +60,7 @@ to the canonical release artifact and its checksum, SBOM, and provenance.
 ## Pipeline Stages
 
 1. **Author release** — a canonical release artifact receipt is authored in
-   `hummbl-dev/packages` with `releaseStatus` set to `prerelease`.
+   `hummbl-io/packages` with `releaseStatus` set to `prerelease`.
 2. **Generate surfaces** — the pipeline deterministically generates updates for
    each downstream surface from the canonical metadata.
 3. **Policy-validate** — each generated surface is validated against the
