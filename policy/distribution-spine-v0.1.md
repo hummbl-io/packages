@@ -38,10 +38,10 @@ repository:
 
 | Surface | Repository | Relationship |
 | --- | --- | --- |
-| Homebrew tap | `hummbl-io/homebrew-tap` | Generated from canonical metadata |
-| Scoop bucket | `hummbl-io/scoop-bucket` | Generated from canonical metadata |
-| Winget manifests | `hummbl-io/winget-manifests` | Generated from canonical metadata |
-| Nix | `hummbl-io/nix` | Generated from canonical metadata |
+| Homebrew tap | `hummbl-io/homebrew-tap` (internal repo — fleet members only) | Generated from canonical metadata |
+| Scoop bucket | `hummbl-io/scoop-bucket` (internal repo — fleet members only) | Generated from canonical metadata |
+| Winget manifests | `hummbl-io/winget-manifests` (internal repo — fleet members only) | Generated from canonical metadata |
+| Nix | `hummbl-io/nix` (internal repo — fleet members only) | Generated from canonical metadata |
 
 Each downstream surface:
 
