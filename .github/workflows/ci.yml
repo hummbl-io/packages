@@ -33,7 +33,13 @@ jobs:
         run: |
           # Check no-large-files (>1MB)
           find . -type f -size +1M -not -path './.git/*' -not -path './node_modules/*' -print0 | while IFS= read -r -d '' f; do
-            echo "::warning file=$f::Large file detected (>1MB)"
+            # Encode the filename as one GitHub Actions annotation property.
+            f="${f//'%'/'%25'}"
+            f="${f//$'\r'/'%0D'}"
+            f="${f//$'\n'/'%0A'}"
+            f="${f//':'/'%3A'}"
+            f="${f//','/'%2C'}"
+            printf '::warning file=%s::Large file detected (>1MB)\n' "$f"
           done
 
           # Check for merge conflict markers
