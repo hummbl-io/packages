@@ -12,7 +12,7 @@ permissions:
 jobs:
   # Lightweight validation — works on any repo regardless of language
   validate:
-    runs-on: [self-hosted, Linux]
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -20,7 +20,7 @@ jobs:
       - name: Check for secrets
         run: |
           # Basic secret pattern scan
-          if grep -rE '(ghp_[0-9a-zA-Z]{36}|sk-[0-9a-zA-Z]{48}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' \
+          if grep -rqE '(ghp_[0-9a-zA-Z]{36}|sk-[0-9a-zA-Z]{48}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)' \
             --include='*.py' --include='*.js' --include='*.ts' --include='*.sh' \
             --include='*.yml' --include='*.yaml' --include='*.json' --include='*.toml' \
             --include='*.env' --include='*.cfg' --include='*.conf' \
@@ -32,19 +32,19 @@ jobs:
       - name: Check for common issues
         run: |
           # Check no-large-files (>1MB)
-          find . -type f -size +1M -not -path './.git/*' -not -path './node_modules/*' | while read f; do
+          find . -type f -size +1M -not -path './.git/*' -not -path './node_modules/*' -print0 | while IFS= read -r -d '' f; do
             echo "::warning file=$f::Large file detected (>1MB)"
           done
 
           # Check for merge conflict markers
-          if grep -rE '^(<<<<<<<|=======|>>>>>>>)' . --include='*.py' --include='*.js' --include='*.ts' --include='*.md' 2>/dev/null; then
+          if grep -rqE '^(<<<<<<<|=======|>>>>>>>)' . --include='*.py' --include='*.js' --include='*.ts' --include='*.md' 2>/dev/null; then
             echo "::error::Merge conflict markers detected"
             exit 1
           fi
 
   # Python tests (only if Python files exist)
   python-tests:
-    runs-on: [self-hosted, Linux]
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -61,7 +61,7 @@ jobs:
 
   # Node tests (only if JS/TS files exist)
   node-tests:
-    runs-on: [self-hosted, Linux]
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

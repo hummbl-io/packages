@@ -25,7 +25,7 @@ permissions:
 jobs:
   self-hosted-label-check:
     name: No Disallowed Self-Hosted Labels
-    runs-on: [self-hosted, Linux]
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,10 +38,11 @@ jobs:
           # Get changed workflow files in this PR
           BASE="${{ github.event.pull_request.base.sha || github.sha }}"
           HEAD="${{ github.event.pull_request.head.sha || github.sha }}"
-          CHANGED=$(git diff --name-only "$BASE" "$HEAD" -- '.github/workflows/*.yml' '.github/workflows/*.yaml' 2>/dev/null || true)
-          if [ -z "$CHANGED" ]; then
+          git diff --name-only --diff-filter=d -z "$BASE" "$HEAD" -- '.github/workflows/*.yml' '.github/workflows/*.yaml' > "$RUNNER_TEMP/changed-workflows"
+          mapfile -d '' -t CHANGED < "$RUNNER_TEMP/changed-workflows"
+          if (( ${#CHANGED[@]} == 0 )); then
             echo "No workflow files changed — skipping."
             exit 0
           fi
           # Use the standalone script (Rec 3: testable outside CI)
-          bash scripts/check_self_hosted_labels.sh $CHANGED
+          bash scripts/check_self_hosted_labels.sh "${CHANGED[@]}"
