@@ -2,13 +2,17 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in this project, please report it privately:
+Report suspected security issues privately to [reuben@hummbl.io](mailto:reuben@hummbl.io)
+as described in the [HUMMBL security policy](https://github.com/hummbl-io/.github/blob/main/SECURITY.md).
+**Do not post details in public issues, pull requests, or discussions.**
 
-1. **Do not open a public GitHub issue.**
-2. Go to [Security Advisories](https://github.com/hummbl-io/packages/security/advisories/new) and create a private security advisory.
-3. Include a description of the vulnerability, steps to reproduce, and potential impact.
+Include the package identifier, affected version or revision, what you observed,
+how to reproduce it, and the potential impact. For a suspected release mismatch,
+include the public artifact URL and the expected and observed checksums if available.
+Redact credentials, private download links, and personal information from logs.
 
-You will receive a response within 48 hours. If the vulnerability is confirmed, a fix will be prioritized and a security advisory will be published after the fix is deployed.
+Expect an initial response within 48 hours. If we confirm a vulnerability,
+we will prioritize a fix and publish a security advisory after deploying it.
 
 ## License
 
